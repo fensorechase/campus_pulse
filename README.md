@@ -45,6 +45,25 @@ flutter run -d android
 ### Hot Reload
 While the app is running, save any file (Cmd+S / Ctrl+S) to see changes instantly.
 
+
+## Challenges
+
+### Challenge 1. Change the color of category filters used within the feed screen.
+Open category_filter.dart, find the four references to deepPurple, change them all to Colors.orange (or whatever you like), and hot reload.
+
+### Challenge 2. On event detail screen, add a new button "Share" next to "Register"
+open event_detail_screen.dart and add a second button next to the Register button. Some basic steps…
+
+1. Wrap the existing SizedBox containing the Register button in a Row widget
+2. Add a SizedBox(width: 12) for spacing
+3. Add a second ElevatedButton.icon with Icons.share and the label "Share"
+4. Wrap both buttons in Expanded so they split the width evenly
+5. The onPressed can just show a SnackBar saying "Share link copied!" for now
+
+Detail screen file (without solution): simple_event_detail_screen.dart
+Solution screen: event_detail_screen.dart
+
+
 ## Project Structure
 
 ```

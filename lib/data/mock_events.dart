@@ -142,4 +142,5 @@ final List<String> eventCategories = [
   'Networking',
   'Wellness',
   'Arts',
+  
 ];

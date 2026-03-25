@@ -23,7 +23,7 @@ import '../widgets/capacity_indicator.dart';
 ///       ├── Info rows (location, time)
 ///       ├── Capacity indicator
 ///       ├── Description
-///       └── "Register" button
+///       └── Row (Register + Share buttons)
 ///
 class EventDetailScreen extends StatelessWidget {
   final Event event;
@@ -163,38 +163,70 @@ class EventDetailScreen extends StatelessWidget {
 
                   const SizedBox(height: 24),
 
-                  // Register button
-                  // TODO: Connect to your backend here!
-                  // Firebase: call a Cloud Function
-                  // REST API: POST to /api/events/{id}/register
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Registration would connect to your backend here!',
+                  // ---- REGISTER + SHARE BUTTONS ----
+                  Row(
+                    children: [
+                      // Register button
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Registration would connect to your backend here!',
+                                ),
+                              ),
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color.fromARGB(255, 183, 89, 58),
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.deepPurple,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          child: const Text(
+                            'Register',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ),
-                      child: const Text(
-                        'Register for Event',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+
+                      const SizedBox(width: 12),
+
+                      // Share button (SOLUTION TO CHALLENGE)
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Share link copied!'),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.share),
+                          label: const Text(
+                            'Share',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.grey.shade200,
+                            foregroundColor: Colors.deepPurple,
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
 
                   const SizedBox(height: 32),
